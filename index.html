@@ -780,7 +780,7 @@ const CAP=[
   [[300,'她换好衣服，跑下了楼。'],[1700,'楼道的灯，一层一层亮起来——'],[4700,'「你……你不是在考试吗？！」'],[6300,'「骗你的。你说想要我陪着你呀。」']],
   [[1200,'你说，想要我陪着你。'],[3000,'所以，我来了。'],[5200,'以后的每个圣诞节，都陪你过 🎄']]
 ];
-const READY=[0,6600,5400,5800,6800,6600,4800,5000,6600,7400,1e9];
+const READY=[1e9,6600,5400,5800,6800,6600,4800,5000,6600,7400,1e9];
 const LAST=scenes.length-1,FLIGHT=scenes.indexOf(document.getElementById('s4'));
 let cur=0,enteredAt=0,timers=[];
 const cap=$('#cap'),hint=$('#hint'),dots=$('#dots');
@@ -804,13 +804,15 @@ function go(i){
     while(cap.children.length>3)cap.removeChild(cap.firstChild);
   },t)));
   if(READY[i]<1e8){timers.push(setTimeout(()=>hint.classList.add('show'),READY[i]));if(i>0&&i<LAST)timers.push(setTimeout(()=>go(i+1),READY[i]+2600))}
+  if(i===0)timers.push(setTimeout(()=>{Music.play();go(1)},6500));
   i===FLIGHT?Flight.start():Flight.stop();
   if(i===LAST)Tree.start();else Tree.stop();
   $('#bar').style.display=i===LAST?'none':'flex';
 }
-function next(){ if(cur===0)return; if(cur<scenes.length-1&&performance.now()-enteredAt>1200)go(cur+1); }
+function next(){ if(cur===0){go(1);return} if(cur<scenes.length-1&&performance.now()-enteredAt>1200)go(cur+1); }
 function prev(){ if(cur>1&&performance.now()-enteredAt>600)go(cur-1); }
 
+timers.push(setTimeout(()=>{if(cur===0){Music.play();go(1)}},6500));
 $('#startBtn').addEventListener('click',e=>{e.stopPropagation();Music.play();go(1)});
 $('#replay').addEventListener('click',e=>{e.stopPropagation();go(1)});
 $('#music').addEventListener('click',e=>{e.stopPropagation();Music.toggle()});
@@ -819,6 +821,7 @@ const stage=$('#stage');
 stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiped=false},{passive:true});
 stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){swiped=true;dx>0?prev():next()}},{passive:true});
 stage.addEventListener('click',e=>{
+  Music.ensure();
   if(swiped){swiped=false;return}
   if(cur===LAST){FX.hearts(e.clientX,e.clientY,16);return}
   next();
@@ -922,7 +925,8 @@ const Music=(()=>{const a=$('#bgm');let on=false,ft;
   function fade(to,cb){clearInterval(ft);ft=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<=.05){a.volume=to;clearInterval(ft);cb&&cb()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.05))},70)}
   function play(){try{a.volume=0;const p=a.play();p&&p.catch(()=>{});on=true;fade(.75);$('#music').className='on'}catch(e){}}
   function pause(){on=false;fade(0,()=>a.pause());$('#music').className='off'}
-  return{play,toggle(){on?pause():play()}};
+  let userOff=false;
+  return{play,ensure(){if(!userOff&&(a.paused||!on))play()},toggle(){on?(userOff=true,pause()):(userOff=false,play())}};
 })();
 })();
 </script>
