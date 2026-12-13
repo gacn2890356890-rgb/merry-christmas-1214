@@ -66,6 +66,7 @@ canvas{display:block}
 .start{pointer-events:auto;border:0;padding:14px 34px;border-radius:40px;font-size:16px;letter-spacing:.2em;color:#3a1d2a;font-weight:600;background:linear-gradient(135deg,#ffe3a3,#ffb3c8);box-shadow:0 8px 30px rgba(255,170,200,.45),inset 0 1px 0 rgba(255,255,255,.7);cursor:pointer;opacity:0;animation:pop 1s 2.2s forwards,glow 2.4s 3.2s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 8px 44px rgba(255,190,210,.8),inset 0 1px 0 rgba(255,255,255,.7)}}
 
+.credit{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);font-size:9.5px;color:rgba(255,255,255,.38);letter-spacing:.04em}
 /* ---------- s1 chat ---------- */
 .chat{width:min(84vw,330px);background:rgba(255,255,255,.96);border-radius:22px;padding:14px 14px 16px;color:#333;box-shadow:0 20px 60px rgba(0,0,0,.35);opacity:0}
 .active .chat{animation:pop .7s .2s both}
@@ -236,14 +237,68 @@ canvas{display:block}
 .active .hearts span{animation:float 3s ease-out infinite}
 @keyframes float{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-200px) scale(1.2)}}
 
+/* ---------- lie / sneak ---------- */
+.sneak{display:flex;align-items:flex-end;margin-top:18px;opacity:0}
+.active .sneak{animation:pop .7s .3s both}
+.sneak .char{width:72px;height:100px}
+.sneak .case{width:40px;height:58px;margin-left:-4px;opacity:0}
+.sneak .lbl{font-size:12px;color:var(--gold);margin:0 0 10px 10px;letter-spacing:.08em;opacity:0}
+.active .sneak .case{animation:popBig .6s 5.6s both}
+.active .sneak .lbl{animation:pop .6s 6s both}
+/* ---------- dorm ---------- */
+.dorm{position:relative;width:min(92vw,370px);height:350px}
+.dorm .ground{position:absolute;left:-14px;right:-14px;bottom:0;height:46px;background:linear-gradient(#3d3660,#2a2446);border-radius:10px}
+.bld{position:absolute;left:4%;width:62%;bottom:46px;height:272px;background:linear-gradient(#4b4479,#3a3463);border-radius:3px 3px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bld:before{content:"";position:absolute;left:-8px;right:-8px;top:-10px;height:12px;background:#5d5594;border-radius:3px}
+.bld .tag{position:absolute;left:0;right:0;top:-32px;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+#dwin{position:absolute;left:12px;right:12px;top:16px;height:184px;display:grid;grid-template-columns:1fr 1fr .55fr 1fr 1fr;grid-template-rows:repeat(5,1fr);gap:10px 9px}
+#dwin i{background:#2a2552;border-radius:2px}
+#dwin i.lit{background:linear-gradient(#ffe1a0,#f2bf68);opacity:.9}
+#dwin i.hers{background:linear-gradient(#ffd6e3,#ff9fbd);box-shadow:0 0 14px rgba(255,160,190,.9)}
+.active #dwin i.hers{animation:hersOff .4s 1.5s both}
+@keyframes hersOff{to{background:#2a2552;box-shadow:none}}
+.active #dwin i.st{animation:stOn .3s both}
+@keyframes stOn{to{background:#ffeab8;box-shadow:0 0 10px rgba(255,224,160,.8)}}
+.noti{position:absolute;left:44%;top:-8px;background:#fff;color:#5a4545;font-size:11px;padding:5px 9px;border-radius:10px 10px 10px 2px;white-space:nowrap;opacity:0;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.active .noti{animation:noti 1.8s .3s both}
+@keyframes noti{0%{opacity:0;transform:scale(.6)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.ent{position:absolute;left:50%;bottom:0;width:62px;height:60px;margin-left:-31px;background:radial-gradient(circle at 50% 75%,#fff3cf,#ffcf85);overflow:hidden;border:3px solid #6d62a3;border-bottom:0;border-radius:3px 3px 0 0}
+.ent .dl,.ent .dr{position:absolute;top:0;bottom:0;width:50%;background:rgba(170,205,235,.5);border:1px solid rgba(255,255,255,.45)}
+.ent .dl{left:0}.ent .dr{right:0}
+.active .ent .dl{animation:slideL .7s 3.1s both}.active .ent .dr{animation:slideR .7s 3.1s both}
+@keyframes slideL{to{transform:translateX(-100%)}}@keyframes slideR{to{transform:translateX(100%)}}
+.lamp{position:absolute;right:1%;bottom:46px;width:7px;height:220px;background:linear-gradient(90deg,#3a3550,#625c84);border-radius:3px}
+.lamp:before{content:"";position:absolute;top:-6px;left:-14px;width:35px;height:13px;background:#625c84;border-radius:9px 9px 3px 3px}
+.lamp:after{content:"";position:absolute;top:6px;left:-6px;width:19px;height:7px;background:#fff1c4;border-radius:50%;box-shadow:0 0 22px 9px rgba(255,225,150,.7)}
+.lampcone{position:absolute;right:0;bottom:30px;width:190px;height:212px;background:linear-gradient(rgba(255,225,150,.32),rgba(255,225,150,.06));clip-path:polygon(90% 0,96% 0,100% 100%,8% 100%);pointer-events:none}
+.girl{position:absolute;left:calc(35% - 38px);bottom:40px;opacity:0;z-index:2}
+.girl .char{width:76px;height:106px}
+.active .girl{animation:girlOut 1.6s 3.4s ease-out both}
+@keyframes girlOut{0%{opacity:0;transform:translate(0,-4px) scale(.82)}25%{opacity:1;transform:translate(0,-2px) scale(.88)}100%{opacity:1;transform:translate(46px,4px) scale(1)}}
+.wow2{position:absolute;left:54px;top:-4px;font-size:22px;font-weight:800;color:#ff6b8b;opacity:0;text-shadow:0 0 10px rgba(255,107,139,.6)}
+.active .wow2{animation:popBig .5s 4.9s both}
+.boy{position:absolute;right:9%;bottom:34px;z-index:3;opacity:0}
+.active .boy{animation:pop .7s .2s both}
+.boy .char{width:88px;height:124px;transform:scaleX(-1)}
+.boy .bq{position:absolute;width:54px;height:70px;left:-20px;top:56px;transform:rotate(-14deg)}
+.boy .bag{position:absolute;width:38px;height:46px;right:-10px;top:80px}
+.active .boy .bq{animation:offer2 1s 6s both}
+@keyframes offer2{to{transform:translate(-12px,-6px) rotate(-22deg) scale(1.06)}}
+.dhearts svg{position:absolute;bottom:120px;height:auto;aspect-ratio:100/92;opacity:0;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,120,160,.7))}
+.active .dhearts svg{animation:float 3.2s ease-out infinite}
+
 /* ---------- s8 finale ---------- */
 .fin-title{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 40px);text-align:center;opacity:0}
 .active .fin-title{animation:pop 1.6s 3.8s both}
 .script{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:42px;color:#ffe7b0;text-shadow:0 0 18px rgba(255,210,140,.8),0 0 40px rgba(255,160,190,.5)}
 .fin-title .cn{font-size:15px;letter-spacing:.6em;margin-top:2px;padding-left:.6em;color:rgba(255,255,255,.85)}
-.couple{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 196px);display:flex;justify-content:center;align-items:flex-end;gap:2px;opacity:0}
+.couple{position:absolute;left:50%;margin-left:-100px;width:200px;height:150px;bottom:calc(env(safe-area-inset-bottom) + 196px);opacity:0}
 .active .couple{animation:pop 1.2s 2.4s both}
-.couple .char{width:66px;height:92px}
+.couple .char{position:absolute;bottom:0;width:66px;height:92px}
+.couple .cb{left:6px}.couple .ck{right:6px}
+.balloon{position:absolute;left:50%;margin-left:-46px;bottom:22px;width:92px;height:128px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,120,160,.55))}
+.balloon .sway{transform-origin:50px 136px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
 
 .couple .hrt{font-size:22px;color:#ff5d7e;margin-bottom:46px;animation:beat 1.2s infinite;text-shadow:0 0 14px rgba(255,93,126,.8)}
 .replay{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:13px;letter-spacing:.2em;padding:8px 18px;border-radius:20px;cursor:pointer;opacity:0;pointer-events:none;z-index:8}
@@ -265,6 +320,7 @@ canvas{display:block}
     <path d="M0 4 L11 0 L22 4 L22 9 L11 5 L0 9Z" fill="#b51f33"/>
     <path d="M0 13 L11 9 L22 13 L22 16 L11 12 L0 16Z" fill="#c8b3e6"/>
   </pattern>
+  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d6"/><stop offset=".55" stop-color="#ff7aa2"/><stop offset="1" stop-color="#ff4f7e"/></linearGradient>
   <radialGradient id="softglow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
 </defs>
 
@@ -317,6 +373,10 @@ canvas{display:block}
   <path d="M22 66 L9 63 M22 70 L9 72 M78 66 L91 63 M78 70 L91 72" stroke="#5a4545" stroke-width="1.3" stroke-linecap="round"/>
 </symbol>
 
+<symbol id="heart" viewBox="0 0 100 92">
+  <path d="M50 88 C22 68 6 50 6 31 C6 17 17 6 31 6 C40 6 46 11 50 18 C54 11 60 6 69 6 C83 6 94 17 94 31 C94 50 78 68 50 88Z" fill="url(#hg)" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+  <ellipse cx="30" cy="27" rx="11" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 30 27)"/><circle cx="44" cy="20" r="3" fill="#fff" opacity=".7"/>
+</symbol>
 <symbol id="bouquet" viewBox="0 0 80 100">
   <g stroke="#5a4545" stroke-width="1.6" stroke-linejoin="round">
     <ellipse cx="22" cy="40" rx="6" ry="12" fill="#7cc58f" transform="rotate(-35 22 40)"/>
@@ -358,12 +418,13 @@ canvas{display:block}
         <svg class="char l bob"><use href="#bunny" width="100%" height="100%"/></svg>
         <svg class="path" viewBox="0 0 180 90">
           <path d="M8 80 Q90 -10 172 80" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-dasharray="3 6"/>
-          <text x="90" y="40" text-anchor="middle" font-size="20" fill="#ff7a9a">♥</text>
+          <use href="#heart" x="78" y="20" width="24" height="22" style="filter:drop-shadow(0 0 6px rgba(255,120,160,.8))"/>
         </svg>
         <svg class="char r bob" style="animation-delay:-1.3s"><use href="#kitty" width="100%" height="100%"/></svg>
         <div class="km">12,000 KM</div>
       </div>
       <button class="start" id="startBtn">轻触开始 ✨</button>
+      <p class="credit">Music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com) · CC BY 3.0</p>
     </div>
   </section>
 
@@ -377,7 +438,7 @@ canvas{display:block}
           <div class="msg me b1">圣诞节想要什么礼物呀？🎁</div>
           <div class="typing"><i></i><i></i><i></i></div>
           <div class="msg her b2">什么都不要呀～</div>
-          <div class="msg her b3">想要你陪着我就好了 <span class="hh">❤️</span></div>
+          <div class="msg her b3">想要你陪着我就好了 (｡•ᴗ•｡)</div>
         </div>
         <div class="pair">
           <div class="who l"><svg class="char bob"><use href="#bunny" width="100%" height="100%"/></svg>🌉 旧金山 23:14</div>
@@ -413,7 +474,7 @@ canvas{display:block}
         <div class="thinker">
           <svg class="char bob"><use href="#bunny" width="100%" height="100%"/></svg>
           <div class="bulb">💡</div>
-          <div class="cloud hand">「想要你<br>陪着我就好了」<br>❤️</div>
+          <div class="cloud hand">「想要你<br>陪着我就好了」<br>(っ˘ω˘ς )</div>
           <div class="cal"><div class="top">机票</div><div class="d">26</div><div class="n">12月 · 太晚啦</div></div>
         </div>
       </div>
@@ -449,10 +510,31 @@ canvas{display:block}
     </div>
   </section>
 
-  <!-- 4 · flight -->
+  <!-- 4 · the little lie -->
+  <section class="scene" id="sLie">
+    <div class="frame">
+      <div class="chap">Chapter 4<b class="serif">一个小谎</b></div>
+      <div class="art">
+        <div class="chat">
+          <div class="chat-head"><span class="av">🐱</span>小猫<small>12月14日 · 出发前</small></div>
+          <div class="msg me b1">这两天要考试啦，回消息会慢一点哦 (ง •̀_•́)ง</div>
+          <div class="typing"><i></i><i></i><i></i></div>
+          <div class="msg her b2">好哦～考试加油！</div>
+          <div class="msg her b3">考完要陪我视频 (๑•̀ㅂ•́)و✧</div>
+        </div>
+        <div class="sneak">
+          <svg class="char bob"><use href="#bunny" width="100%" height="100%"/></svg>
+          <svg class="case" viewBox="0 0 50 72"><g stroke="#5a4545" stroke-width="2" stroke-linejoin="round"><path d="M17 14 V5 H33 V14" fill="none"/><rect x="4" y="14" width="42" height="50" rx="7" fill="#ff8fab"/><path d="M16 20 V58 M34 20 V58" stroke="#fff" stroke-opacity=".6"/><circle cx="13" cy="67" r="4" fill="#fff"/><circle cx="37" cy="67" r="4" fill="#fff"/></g><rect x="9" y="28" width="16" height="10" rx="2" fill="#ffd98a" transform="rotate(-10 17 33)"/><text x="17" y="36" font-size="6" text-anchor="middle" fill="#5a4545" transform="rotate(-10 17 33)" font-weight="700">SFO</text><rect x="26" y="44" width="15" height="9" rx="2" fill="#8fd3ff" transform="rotate(8 33 48)"/><text x="33" y="51" font-size="5.5" text-anchor="middle" fill="#5a4545" transform="rotate(8 33 48)" font-weight="700">WUH</text></svg>
+          <span class="lbl">其实，正在去机场的路上 ✈</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · flight -->
   <section class="scene" id="s4">
     <div class="frame">
-      <div class="chap">Chapter 4<b class="serif">一万两千公里</b></div>
+      <div class="chap">Chapter 5<b class="serif">一万两千公里</b></div>
       <div class="art">
         <svg class="map" viewBox="0 0 400 290">
           <defs>
@@ -504,9 +586,9 @@ canvas{display:block}
         </svg>
         <div class="kmc"><span id="kmNum">0</span><small>KM</small></div>
         <div class="chips">
-          <span class="chip">🛫 旧金山 → 香港 · 约 14 小时</span>
-          <span class="chip">🔁 香港 → 武汉 · 约 2 小时</span>
-          <span class="chip">🛬 到啦！</span>
+          <span class="chip">🛫 旧金山 → 香港 · 约 15 小时</span>
+          <span class="chip">☕ 香港中转 · 2 小时</span>
+          <span class="chip">🛬 香港 → 武汉 · 2 小时</span>
         </div>
       </div>
     </div>
@@ -515,7 +597,7 @@ canvas{display:block}
   <!-- 5 · flowers -->
   <section class="scene" id="s5">
     <div class="frame">
-      <div class="chap">Chapter 5<b class="serif">一束小花</b></div>
+      <div class="chap">Chapter 6<b class="serif">一束小花</b></div>
       <div class="art">
         <div class="shop">
           <svg class="sky" viewBox="0 0 350 330" preserveAspectRatio="xMidYMax meet">
@@ -558,7 +640,7 @@ canvas{display:block}
   <!-- 6 · gift -->
   <section class="scene" id="s6">
     <div class="frame">
-      <div class="chap">Chapter 6<b class="serif">藏了很久的礼物</b></div>
+      <div class="chap">Chapter 7<b class="serif">藏了很久的礼物</b></div>
       <div class="art">
         <div class="giftwrap">
           <svg class="box" viewBox="0 0 360 300">
@@ -607,33 +689,52 @@ canvas{display:block}
     </div>
   </section>
 
-  <!-- 7 · door -->
-  <section class="scene" id="s7">
+  <!-- 8 · the "delivery" -->
+  <section class="scene" id="sOrder">
     <div class="frame">
-      <div class="chap">Chapter 7<b class="serif">咚 咚 咚</b></div>
+      <div class="chap">Chapter 8<b class="serif">下楼拿一下</b></div>
       <div class="art">
-        <div class="hall">
-          <div class="lampg"></div>
-          <div class="floor"></div>
-          <div class="mat"></div>
-          <div class="dframe">
-            <div class="doorway">
-              <svg class="char"><use href="#kitty" width="100%" height="100%"/></svg>
-              <div class="wow">！！</div>
-            </div>
-            <div class="door">
-              <div class="pn p1"></div><div class="pn p2"></div><div class="knob"></div>
-              <svg class="wreath" viewBox="0 0 62 62"><circle cx="31" cy="31" r="22" fill="none" stroke="#2f7d4f" stroke-width="10"/><circle cx="31" cy="31" r="22" fill="none" stroke="#4fa36b" stroke-width="4" stroke-dasharray="3 5"/><g fill="#e8455a"><circle cx="16" cy="20" r="2.6"/><circle cx="46" cy="22" r="2.6"/><circle cx="44" cy="44" r="2.6"/><circle cx="18" cy="44" r="2.6"/><circle cx="31" cy="10" r="2.4"/></g><path d="M31 50 L22 44 L22 58Z M31 50 L40 44 L40 58Z" fill="#e8455a"/><circle cx="31" cy="50" r="3" fill="#ff8fab"/></svg>
-            </div>
+        <div class="chat">
+          <div class="chat-head"><span class="av">🐱</span>小猫<small>武汉 · 晚上 8:30</small></div>
+          <div class="msg me b1">给你点了个东西，你一定要下楼拿哦～</div>
+          <div class="typing"><i></i><i></i><i></i></div>
+          <div class="msg her b2">啊？什么东西呀 (・・？)</div>
+          <div class="msg me b3">下来就知道啦 (◍•ᴗ•◍)</div>
+        </div>
+        <div class="pair">
+          <div class="who l"><svg class="char bob"><use href="#bunny" width="100%" height="100%"/></svg>📍 她的宿舍楼下</div>
+          <div class="who r"><svg class="char bob" style="animation-delay:-1s"><use href="#kitty" width="100%" height="100%"/></svg>宿舍里 · 还以为他在考试</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · downstairs -->
+  <section class="scene" id="sDorm">
+    <div class="frame">
+      <div class="chap">Chapter 9<b class="serif">宿舍楼下</b></div>
+      <div class="art">
+        <div class="dorm">
+          <div class="lampcone"></div>
+          <div class="ground"></div>
+          <div class="bld">
+            <div class="tag">· 宿 舍 楼 ·</div>
+            <div id="dwin"></div>
+            <div class="noti">📦 下楼拿一下～</div>
+            <div class="ent"><div class="dl"></div><div class="dr"></div></div>
           </div>
-          <div class="knock k1">咚</div><div class="knock k2">咚</div><div class="knock k3">咚！</div>
-          <div class="visitor">
+          <div class="lamp"></div>
+          <div class="girl"><svg class="char"><use href="#kitty" width="100%" height="100%"/></svg><div class="wow2">！！</div></div>
+          <div class="boy">
             <svg class="char"><use href="#bunny" width="100%" height="100%"/></svg>
             <svg class="bq"><use href="#bouquet" width="100%" height="100%"/></svg>
             <svg class="bag"><use href="#bag" width="100%" height="100%"/></svg>
           </div>
-          <div class="hearts">
-            <span style="left:30%;animation-delay:6.2s">❤</span><span style="left:46%;animation-delay:6.6s;font-size:14px">❤</span><span style="left:38%;animation-delay:7.1s;font-size:22px">❤</span><span style="left:56%;animation-delay:7.5s">❤</span><span style="left:24%;animation-delay:7.9s;font-size:13px">❤</span>
+          <div class="dhearts">
+            <svg style="left:52%;width:20px;animation-delay:6.3s"><use href="#heart" width="100%" height="100%"/></svg>
+            <svg style="left:62%;width:14px;animation-delay:6.8s"><use href="#heart" width="100%" height="100%"/></svg>
+            <svg style="left:57%;width:24px;animation-delay:7.4s"><use href="#heart" width="100%" height="100%"/></svg>
+            <svg style="left:67%;width:16px;animation-delay:8s"><use href="#heart" width="100%" height="100%"/></svg>
           </div>
         </div>
       </div>
@@ -644,11 +745,11 @@ canvas{display:block}
   <section class="scene" id="s8">
     <div class="frame">
       <div class="fin-title"><div class="script">Merry Christmas</div><div class="cn serif">圣诞快乐</div></div>
-      <div class="tap-tip">轻触屏幕 · 送你小心心</div>
+      <div class="tap-tip">轻触屏幕 · 会有小惊喜 ✦</div>
       <div class="couple">
-        <svg class="char bob"><use href="#bunny" width="100%" height="100%"/></svg>
-        <span class="hrt">❤</span>
-        <svg class="char k bob" style="animation-delay:-1.3s"><use href="#kitty" width="100%" height="100%"/></svg>
+        <svg class="char cb"><use href="#bunny" width="100%" height="100%"/></svg>
+        <svg class="balloon" viewBox="0 0 100 140"><g class="sway"><path d="M50 52 Q46 90 2 136" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/><path d="M50 52 Q54 90 98 136" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/><use href="#heart" x="24" y="2" width="52" height="48"/><path d="M47 50 L53 50 L50 55Z" fill="#ff4f7e"/></g></svg>
+        <svg class="char ck"><use href="#kitty" width="100%" height="100%"/></svg>
       </div>
       <button class="replay" id="replay">↺ 再看一遍</button>
     </div>
@@ -658,6 +759,7 @@ canvas{display:block}
 <div id="cap" class="empty"></div>
 <div id="bar"><div id="dots"></div><div id="hint">轻触屏幕继续 ›</div></div>
 <button id="music" class="off" aria-label="音乐">♪</button>
+<audio id="bgm" src="jingle-bells-calm.m4a" loop preload="auto"></audio>
 <canvas id="snow"></canvas>
 <canvas id="fx"></canvas>
 
@@ -670,15 +772,19 @@ const CAP=[
   [[400,'十二月，旧金山的深夜 🌙'],[1700,'小兔子隔着太平洋，问了小猫一个问题。'],[5800,'她什么都不要，只要他陪着。']],
   [[400,'这句话，小兔子悄悄记在了心里。'],[2400,'可圣诞节是 25 号，他的机票……是 26 号。'],[4400,'「不行，我要陪她过圣诞节。」']],
   [[400,'于是，他偷偷做了一件事——'],[2200,'把回国的机票，从 26 号改到了 14 号。'],[4600,'嘘，这是个秘密 🤫']],
-  [[400,'12 月 14 日，出发 ✈'],[1900,'旧金山 → 香港 → 武汉'],[5200,'飞过一万多公里，只为早一点见到你。']],
+  [[400,'出发前，他给小猫发了一条消息。'],[5800,'其实……他根本不是在考试 (¬‿¬)']],
+  [[400,'12 月 14 日，出发 ✈'],[1900,'旧金山 → 香港 → 武汉'],[5200,'将近 20 个小时，一万多公里，只为早一点见到你。']],
   [[400,'落地武汉，还来不及倒时差，'],[2000,'第一件事，是去给她挑一束小花 💐'],[4000,'每一朵，都是想你的样子。']],
   [[400,'还有一份，藏了很久的礼物 🎁'],[2200,'Prada 邮差熊圣诞礼盒，手霜和唇膏——'],[4000,'嘴唇嫩嫩，手也润润。']],
-  [[300,'然后，他站在了她家门口。'],[1300,'咚、咚、咚——'],[4300,'「你……你怎么来了？！」'],[6000,'「你说，想要我陪着你呀。」']],
+  [[400,'一切准备就绪。'],[1700,'他站在她的宿舍楼下，发了一条消息——'],[5800,'她以为，只是一份普通的外卖。']],
+  [[300,'她换好衣服，跑下了楼。'],[1700,'楼道的灯，一层一层亮起来——'],[4700,'「你……你不是在考试吗？！」'],[6300,'「骗你的。你说想要我陪着你呀。」']],
   [[1200,'你说，想要我陪着你。'],[3000,'所以，我来了。'],[5200,'以后的每个圣诞节，都陪你过 🎄']]
 ];
-const READY=[0,6600,5400,5800,6600,4800,5000,7000,1e9];
+const READY=[0,6600,5400,5800,6800,6600,4800,5000,6600,7400,1e9];
+const LAST=scenes.length-1,FLIGHT=scenes.indexOf(document.getElementById('s4'));
 let cur=0,enteredAt=0,timers=[];
 const cap=$('#cap'),hint=$('#hint'),dots=$('#dots');
+(()=>{const g=$('#dwin');for(let r=0;r<5;r++)for(let c=0;c<5;c++){const w=document.createElement('i');if(c===2){w.className='st';w.style.animationDelay=(1.8+r*.35)+'s'}else if(r===1&&c===3)w.className='hers';else if((r*7+c*3)%5<3)w.className='lit';g.appendChild(w)}})();
 for(let i=1;i<scenes.length;i++)dots.appendChild(document.createElement('i'));
 function clearT(){timers.forEach(clearTimeout);timers=[]}
 function go(i){
@@ -698,9 +804,9 @@ function go(i){
     while(cap.children.length>3)cap.removeChild(cap.firstChild);
   },t)));
   if(READY[i]<1e8)timers.push(setTimeout(()=>hint.classList.add('show'),READY[i]));
-  i===4?Flight.start():Flight.stop();
-  if(i===8)Tree.start();else Tree.stop();
-  $('#bar').style.display=i===8?'none':'flex';
+  i===FLIGHT?Flight.start():Flight.stop();
+  if(i===LAST)Tree.start();else Tree.stop();
+  $('#bar').style.display=i===LAST?'none':'flex';
 }
 function next(){ if(cur===0)return; if(cur<scenes.length-1&&performance.now()-enteredAt>1200)go(cur+1); }
 function prev(){ if(cur>1&&performance.now()-enteredAt>600)go(cur-1); }
@@ -714,7 +820,7 @@ stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].
 stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){swiped=true;dx>0?prev():next()}},{passive:true});
 stage.addEventListener('click',e=>{
   if(swiped){swiped=false;return}
-  if(cur===8){FX.hearts(e.clientX,e.clientY,14);return}
+  if(cur===LAST){FX.hearts(e.clientX,e.clientY,16);return}
   next();
 });
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){cur===0?(Music.play(),go(1)):next()}if(e.key==='ArrowLeft')prev()});
@@ -746,16 +852,20 @@ function resize(){
 }
 function mkFlake(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:Math.random()*2.2+.6,vy:Math.random()*.6+.35,vx:Math.random()*.4-.2,p:Math.random()*6,o:Math.random()*.5+.35}}
 const FX=(()=>{let ps=[];
-  function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
-  const cols=['#ff5d7e','#ff8fab','#ffb3c8','#ffd98a','#ff3d6a'];
-  return{hearts(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*3+1.5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,s:Math.random()*10+8,life:1,c:cols[i%5],r:Math.random()*.6-.3})}},
-  draw(){fx.clearRect(0,0,W,H);ps=ps.filter(p=>p.life>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97-.04;p.life-=.012;fx.save();fx.globalAlpha=Math.max(0,p.life);fx.fillStyle=p.c;fx.translate(p.x,p.y);fx.rotate(p.r);heart(fx,0,-p.s/2,p.s);fx.restore()}}};
+  function heart(c,s){c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(0,0,-s*.5,0,-s*.5,s*.3);c.bezierCurveTo(-s*.5,s*.6,0,s*.8,0,s);c.bezierCurveTo(0,s*.8,s*.5,s*.6,s*.5,s*.3);c.bezierCurveTo(s*.5,0,0,0,0,s*.3);c.closePath()}
+  function sparkle(c,s){c.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.2:s,a=i*Math.PI/4;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath()}
+  const hc=[['#ffd0de','#ff5d8a'],['#ffe6ee','#ff8fb1'],['#fff2cc','#ffa36b']],sc=['#fff6d6','#ffd98a','#ffffff','#ffc8dc'];
+  return{hearts(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*3+1.2,h=i%3===0;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,s:h?Math.random()*8+11:Math.random()*5+5,life:1,h,c:h?hc[i%3]:sc[i%4],r:Math.random()*6,vr:(Math.random()-.5)*.12})}},
+  draw(){fx.clearRect(0,0,W,H);ps=ps.filter(p=>p.life>0);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=p.vy*.96-.03;p.life-=.011;p.r+=p.vr;fx.save();fx.globalAlpha=Math.max(0,p.life);fx.translate(p.x,p.y);
+    if(p.h){fx.rotate(Math.sin(p.r)*.3);fx.translate(0,-p.s/2);const g=fx.createLinearGradient(0,0,0,p.s);g.addColorStop(0,p.c[0]);g.addColorStop(1,p.c[1]);fx.fillStyle=g;fx.shadowColor=p.c[1];fx.shadowBlur=14;heart(fx,p.s);fx.fill();fx.shadowBlur=0;fx.fillStyle='rgba(255,255,255,.6)';fx.beginPath();fx.ellipse(-p.s*.22,p.s*.25,p.s*.1,p.s*.06,-.6,0,7);fx.fill()}
+    else{fx.rotate(p.r);fx.fillStyle=p.c;fx.shadowColor='#ffd98a';fx.shadowBlur=10;sparkle(fx,p.s*(.75+.25*Math.sin(p.life*25)));fx.fill()}
+    fx.restore()}}};
 })();
 
 /* ---------- particle christmas tree ---------- */
 const Tree=(()=>{
   const c=$('#tree'),x=c.getContext('2d');let pts=[],on=false,t0=0,sprites={},rising=[];
-  function sprite(col){if(sprites[col])return sprites[col];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.18,col);gr.addColorStop(.5,col+'55');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(0,0,64,64);return sprites[col]=s}
+  function sprite(col){if(sprites[col])return sprites[col];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.14,col);gr.addColorStop(.32,col+'44');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(0,0,64,64);return sprites[col]=s}
   function build(){
     pts=[];
     const greens=['#2fbf71','#3ad68a','#1f9e5c','#58e0a0','#7af0b8'];
@@ -776,12 +886,12 @@ const Tree=(()=>{
     for(const p of pts){
       if(p.h>grow)continue;
       const a=p.a+rot,d=(Math.sin(a)+1)/2,px=cx+Math.cos(a)*p.r*R,py=base-p.h*TH+Math.sin(a)*p.r*R*.12;
-      let al=p.k===0?.25+.55*d:.35+.65*d,sz=p.s*(.7+.55*d);
-      if(p.k===2){al*=.6+.4*Math.sin(t*3+p.tw);sz*=1.6}
+      let al=p.k===0?.4+.6*d:.45+.55*d,sz=p.s*(.7+.55*d);
+      if(p.k===2){al*=.6+.4*Math.sin(t*3+p.tw);sz*=1.25}
       if(p.k===1)al*=.7+.3*Math.sin(t*4-p.h*20);
       const fade=Math.min(1,(grow-p.h)*8);
-      x.globalAlpha=Math.max(0,al*fade);const S=sz*(p.k?5:3.2);
-      x.drawImage(sprite(p.c),px-S/2,py-S/2,S,S);
+      x.globalAlpha=Math.max(0,al*fade);const S=sz*(p.k===2?3.6:p.k?3:2.2);
+      x.drawImage(sprite(p.c),px-S/2,py-S/2,S,S);x.fillStyle=p.k?'#fff':p.c;x.globalAlpha*=p.k?.8:.9;x.beginPath();x.arc(px,py,sz*(p.k?.36:.42),0,7);x.fill();
     }
     // rising sparkles
     if(grow>.5&&Math.random()<.35)rising.push({x:cx+(Math.random()-.5)*R*1.6,y:base-Math.random()*TH*.6,v:Math.random()*.5+.3,l:1,c:Math.random()<.5?'#ffd98a':'#ffb3c8'});
@@ -807,23 +917,12 @@ function loop(now){
 }
 addEventListener('resize',resize);resize();requestAnimationFrame(loop);
 
-/* ---------- music box (Jingle Bells, public domain) ---------- */
-const Music=(()=>{
-  let ctx,master,on=false,started=false,timer,nt=0,i=0,bi=0;
-  const F={C3:130.81,D3:146.83,F3:174.61,G3:196,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,C6:1046.5};
-  const A=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5]];
-  const mel=[...A,['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],...A,['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
-  const bass=['C3','C3','C3','C3','F3','C3','D3','G3','C3','C3','C3','C3','F3','C3','G3','C3'];
-  const beat=.42;let melT=0,bassT=0;
-  function note(f,t,dur,vol,type){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;const g2=ctx.createGain();g2.gain.value=.18;o.connect(g);o2.connect(g2).connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
-  function sched(){
-    while(melT<ctx.currentTime+.6){const[n,b]=mel[i];note(F[n],melT,Math.max(.6,b*beat*1.6),.22);if(Math.random()<.12)note(F.C6,melT+beat*.5,.5,.04);melT+=b*beat;i=(i+1)%mel.length;if(i===0)melT+=beat*2}
-    while(bassT<melT){const r=F[bass[bi%16]];note(r,bassT,beat*1.8,.12,'triangle');note(r*1.5,bassT+beat*2,beat*1.6,.07,'triangle');bassT+=beat*4;bi++;if(bi%16===0)bassT+=beat*2}
-  }
-  function init(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.5;const d=ctx.createDelay();d.delayTime.value=.28;const fb=ctx.createGain();fb.gain.value=.25;const wet=ctx.createGain();wet.gain.value=.3;master.connect(ctx.destination);master.connect(d);d.connect(fb).connect(d);d.connect(wet).connect(ctx.destination)}
-  function play(){try{if(!ctx)init();ctx.resume();if(!started){melT=bassT=ctx.currentTime+.15;started=true}on=true;master.gain.setTargetAtTime(.5,ctx.currentTime,.2);clearInterval(timer);timer=setInterval(sched,120);sched();$('#music').className='on'}catch(e){}}
-  function pause(){on=false;master.gain.setTargetAtTime(0,ctx.currentTime,.1);clearInterval(timer);setTimeout(()=>{if(!on){ctx.suspend();}},400);$('#music').className='off'}
-  return{play,toggle(){on?pause():(started&&ctx&&(melT=bassT=ctx.currentTime+.15),play())}};
+/* ---------- music: Jingle Bells (Calm) by Kevin MacLeod, CC BY 3.0 ---------- */
+const Music=(()=>{const a=$('#bgm');let on=false,ft;
+  function fade(to,cb){clearInterval(ft);ft=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<=.05){a.volume=to;clearInterval(ft);cb&&cb()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.05))},70)}
+  function play(){try{a.volume=0;const p=a.play();p&&p.catch(()=>{});on=true;fade(.75);$('#music').className='on'}catch(e){}}
+  function pause(){on=false;fade(0,()=>a.pause());$('#music').className='off'}
+  return{play,toggle(){on?pause():play()}};
 })();
 })();
 </script>
