@@ -757,7 +757,7 @@ canvas{display:block}
 </div>
 
 <div id="cap" class="empty"></div>
-<div id="bar"><div id="dots"></div><div id="hint">轻触屏幕继续 ›</div></div>
+<div id="bar"><div id="dots"></div><div id="hint">自动播放中 · 轻触可跳到下一幕 ›</div></div>
 <button id="music" class="off" aria-label="音乐">♪</button>
 <audio id="bgm" src="jingle-bells-calm.m4a" loop preload="auto"></audio>
 <canvas id="snow"></canvas>
@@ -803,7 +803,7 @@ function go(i){
     const p=document.createElement('p');p.textContent=txt;cap.appendChild(p);
     while(cap.children.length>3)cap.removeChild(cap.firstChild);
   },t)));
-  if(READY[i]<1e8)timers.push(setTimeout(()=>hint.classList.add('show'),READY[i]));
+  if(READY[i]<1e8){timers.push(setTimeout(()=>hint.classList.add('show'),READY[i]));if(i>0&&i<LAST)timers.push(setTimeout(()=>go(i+1),READY[i]+2600))}
   i===FLIGHT?Flight.start():Flight.stop();
   if(i===LAST)Tree.start();else Tree.stop();
   $('#bar').style.display=i===LAST?'none':'flex';
